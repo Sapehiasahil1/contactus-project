@@ -10,12 +10,10 @@ import java.io.IOException;
 
 @WebServlet("/admin/login")
 public class AdminLoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		RequestDispatcher dispatcher = request.getRequestDispatcher("/views/admin_login.jsp");
 		dispatcher.forward(request, response);
 	}
-
 }

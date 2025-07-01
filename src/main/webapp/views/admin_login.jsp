@@ -71,7 +71,6 @@ body {
 </style>
 </head>
 <body>
-
 	<div class="login-container">
 		<h2>Admin Login</h2>
 		<form
@@ -83,6 +82,5 @@ body {
 				type="submit" value="Login">
 		</form>
 	</div>
-
 </body>
 </html>

@@ -6,18 +6,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-import com.contactus.models.DatabaseDAO;
+import com.contactus.dao.DatabaseDAO;
 
 @WebServlet("/ToggleArchiveServlet")
 public class ToggleArchiveServlet extends HttpServlet {
-
-	private static final long serialVersionUID = 1L;
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		int id = Integer.parseInt(request.getParameter("id"));
 		String currentStatusParam = request.getParameter("currentStatus");
-
 		boolean currentStatus = Boolean.parseBoolean(currentStatusParam);
 		boolean newStatus = !currentStatus;
 
@@ -26,7 +23,7 @@ public class ToggleArchiveServlet extends HttpServlet {
 		if (rowsAffected > 0) {
 			response.sendRedirect(request.getContextPath() + "/admin/contactus/requests");
 		} else {
-			response.sendRedirect(request.getContextPath() + "/views/error.jsp");
+			response.sendRedirect(request.getContextPath() + "/error");
 		}
 	}
 }

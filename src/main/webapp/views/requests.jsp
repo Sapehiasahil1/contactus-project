@@ -1,5 +1,6 @@
-<%@page import="com.contactus.models.DatabaseDAO"%>
+<%@page import="com.contactus.dao.DatabaseDAO"%>
 <%@page import="java.sql.*"%>
+<%@page import="java.util.*" %>
 
 <%
 response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
@@ -75,8 +76,8 @@ input[type="submit"]:hover {
 	<h2>Active Requests</h2>
 
 	<%
-	ResultSet rsActive = DatabaseDAO.fetchActiveRows();
-	ResultSet rsArchived = DatabaseDAO.fetchArchivedRows();
+	List<String[]> rsActive = DatabaseDAO.fetchActiveRows();
+	List<String[]> rsArchived = DatabaseDAO.fetchArchivedRows();
 	%>
 
 	<table>
@@ -88,27 +89,25 @@ input[type="submit"]:hover {
 			<th>Action</th>
 		</tr>
 		<%
-		while (rsActive.next()) {
-			int id = rsActive.getInt("id");
-			String name = rsActive.getString("fullname");
-			String email = rsActive.getString("email");
-			String message = rsActive.getString("messages");
+		if(rsActive != null) {
+			for (String[] active : rsActive) {
 		%>
 		<tr>
-			<td><%=id%></td>
-			<td><%=name%></td>
-			<td><%=email%></td>
-			<td><%=message%></td>
+			<td><%=active[0]%></td>
+			<td><%=active[1]%></td>
+			<td><%=active[2]%></td>
+			<td><%=active[3]%></td>
 			<td>
 				<form action="<%=request.getContextPath()%>/ToggleArchiveServlet"
 					method="post">
-					<input type="hidden" name="id" value="<%=id%>" /> <input
+					<input type="hidden" name="id" value="<%=active[0]%>" /> <input
 						type="hidden" name="currentStatus" value="false" /> <input
 						type="submit" value="Archive" />
 				</form>
 			</td>
 		</tr>
 		<%
+			}
 		}
 		%>
 	</table>
@@ -124,27 +123,25 @@ input[type="submit"]:hover {
 			<th>Action</th>
 		</tr>
 		<%
-		while (rsArchived.next()) {
-			int id = rsArchived.getInt("id");
-			String name = rsArchived.getString("fullname");
-			String email = rsArchived.getString("email");
-			String message = rsArchived.getString("messages");
+		if(rsArchived!= null) {
+			for (String[] archive : rsArchived) {
 		%>
 		<tr>
-			<td><%=id%></td>
-			<td><%=name%></td>
-			<td><%=email%></td>
-			<td><%=message%></td>
+			<td><%=archive[0]%></td>
+			<td><%=archive[1]%></td>
+			<td><%=archive[2]%></td>
+			<td><%=archive[3]%></td>
 			<td>
 				<form action="<%=request.getContextPath()%>/ToggleArchiveServlet"
 					method="post">
-					<input type="hidden" name="id" value="<%=id%>" /> <input
+					<input type="hidden" name="id" value="<%=archive[0]%>" /> <input
 						type="hidden" name="currentStatus" value="true" /> <input
 						type="submit" value="Unarchive" />
 				</form>
 			</td>
 		</tr>
 		<%
+			}
 		}
 		%>
 	</table>

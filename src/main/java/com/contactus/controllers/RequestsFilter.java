@@ -16,11 +16,8 @@ import java.io.IOException;
 @WebFilter("/admin/contactus/requests")
 public class RequestsFilter extends HttpFilter implements Filter {
 
-	private static final long serialVersionUID = 1L;
-
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
 			throws IOException, ServletException {
-
 		HttpServletRequest req = (HttpServletRequest) request;
 		HttpServletResponse res = (HttpServletResponse) response;
 		HttpSession session = req.getSession(false);

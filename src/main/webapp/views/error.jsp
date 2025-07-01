@@ -57,7 +57,7 @@
 
 <div class="error-container">
     <h1>Oops! An Error Occurred</h1>
-    <p>We’re sorry, something went wrong while processing your request.<br>Please try again or contact support if the issue persists.</p>
+    <p>We’re sorry, something went wrong while processing your request.<br>Please try again.</p>
     <a href="${pageContext.request.contextPath}/admin/login">Return</a>
 </div>
 
