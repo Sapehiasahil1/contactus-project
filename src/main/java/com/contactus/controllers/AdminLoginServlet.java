@@ -13,7 +13,7 @@ public class AdminLoginServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/views/admin_login.jsp");
-		dispatcher.forward(request, response);
+		RequestDispatcher requestDispatcher = request.getRequestDispatcher("/views/admin_login.jsp");
+		requestDispatcher.forward(request, response);
 	}
 }

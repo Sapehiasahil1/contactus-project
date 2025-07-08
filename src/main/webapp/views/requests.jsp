@@ -76,8 +76,8 @@ input[type="submit"]:hover {
 	<h2>Active Requests</h2>
 
 	<%
-	List<String[]> rsActive = DatabaseDAO.fetchActiveRows();
-	List<String[]> rsArchived = DatabaseDAO.fetchArchivedRows();
+	List<String[]> activeRequests = DatabaseDAO.fetchActiveRows();
+	List<String[]> archivedRequests = DatabaseDAO.fetchArchivedRows();
 	%>
 
 	<table>
@@ -89,8 +89,8 @@ input[type="submit"]:hover {
 			<th>Action</th>
 		</tr>
 		<%
-		if(rsActive != null) {
-			for (String[] active : rsActive) {
+		if(activeRequests != null) {
+			for (String[] active : activeRequests) {
 		%>
 		<tr>
 			<td><%=active[0]%></td>
@@ -123,8 +123,8 @@ input[type="submit"]:hover {
 			<th>Action</th>
 		</tr>
 		<%
-		if(rsArchived!= null) {
-			for (String[] archive : rsArchived) {
+		if(archivedRequests!= null) {
+			for (String[] archive : archivedRequests) {
 		%>
 		<tr>
 			<td><%=archive[0]%></td>

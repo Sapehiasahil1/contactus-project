@@ -19,21 +19,23 @@ public class DatabaseDAO {
 	public static Connection getConnection() {
 		try {
 			Class.forName("org.postgresql.Driver");
+			
 			if (connection == null || connection.isClosed()) {
 				connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 			}
 		} catch (Exception exception) {
 			exception.printStackTrace();
 		}
+		
 		return connection;
 	}
 
 	public static int insertData(String fullName, String email, String message) {
 		int rowsAffected = 0;
-
 		String query = "INSERT INTO contact(fullname, email, messages) VALUES (?, ?, ?)";
 
-		try (Connection con = getConnection(); PreparedStatement preparedStatement = con.prepareStatement(query)) {
+		try (Connection databaseConnection = getConnection(); 
+				PreparedStatement preparedStatement = databaseConnection.prepareStatement(query)) {
 			preparedStatement.setString(1, fullName);
 			preparedStatement.setString(2, email);
 			preparedStatement.setString(3, message);
@@ -42,14 +44,16 @@ public class DatabaseDAO {
 		} catch (SQLException exception) {
 			exception.printStackTrace();
 		}
+		
 		return rowsAffected;
 	}
 
 	public static int updateData(int id, Boolean newStatus) {
-		String query = "UPDATE Contact SET is_archived = ? WHERE id = ?";
 		int rowsUpdated = 0;
+		String query = "UPDATE Contact SET is_archived = ? WHERE id = ?";
 
-		try (Connection con = getConnection(); PreparedStatement preparedStatement = con.prepareStatement(query)) {
+		try (Connection databaseConnection = getConnection(); 
+				PreparedStatement preparedStatement = databaseConnection.prepareStatement(query)) {
 			preparedStatement.setBoolean(1, newStatus);
 			preparedStatement.setInt(2, id);
 
@@ -58,6 +62,7 @@ public class DatabaseDAO {
 		} catch (SQLException exception) {
 			exception.printStackTrace();
 		}
+		
 		return rowsUpdated;
 	}
 	
@@ -65,8 +70,8 @@ public class DatabaseDAO {
 		List<String[]> contacts = new ArrayList<>();
 		String query = "SELECT * FROM Contact WHERE is_archived = false";
 
-		try (Connection con = getConnection();
-			 Statement statement = con.createStatement();
+		try (Connection databaseConnection = getConnection();
+			 Statement statement = databaseConnection.createStatement();
 			 ResultSet resultSet = statement.executeQuery(query)) {
 
 			while (resultSet.next()) {
@@ -77,10 +82,10 @@ public class DatabaseDAO {
 
 				contacts.add(new String[] { id, name, email, message });
 			}
-
 		} catch (SQLException exception) {
 			exception.printStackTrace();
 		}
+		
 		return contacts;
 	}
 
@@ -88,8 +93,8 @@ public class DatabaseDAO {
 		List<String[]> archivedContacts = new ArrayList<>();
 		String query = "SELECT * FROM Contact WHERE is_archived = true";
 
-		try (Connection con = getConnection();
-			 Statement statement = con.createStatement();
+		try (Connection databaseConnection = getConnection();
+			 Statement statement = databaseConnection.createStatement();
 			 ResultSet resultSet = statement.executeQuery(query)) {
 
 			while (resultSet.next()) {
@@ -100,10 +105,10 @@ public class DatabaseDAO {
 
 				archivedContacts.add(new String[] { id, name, email, message });
 			}
-
 		} catch (SQLException exception) {
 			exception.printStackTrace();
 		}
+		
 		return archivedContacts;
 	}
 }

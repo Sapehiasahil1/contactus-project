@@ -12,13 +12,15 @@ import com.contactus.dao.DatabaseDAO;
 public class ToggleArchiveServlet extends HttpServlet {
 
 	@Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+			throws IOException {
+		int rowsAffected = 0;
 		int id = Integer.parseInt(request.getParameter("id"));
 		String currentStatusParam = request.getParameter("currentStatus");
 		boolean currentStatus = Boolean.parseBoolean(currentStatusParam);
 		boolean newStatus = !currentStatus;
 
-		int rowsAffected = DatabaseDAO.updateData(id, newStatus);
+		rowsAffected = DatabaseDAO.updateData(id, newStatus);
 
 		if (rowsAffected > 0) {
 			response.sendRedirect(request.getContextPath() + "/admin/contactus/requests");
