@@ -1,4 +1,4 @@
-package com.contactus.controllers;
+package com.contactus.filters;
 
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
