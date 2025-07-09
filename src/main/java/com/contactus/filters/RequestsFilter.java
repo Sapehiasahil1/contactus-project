@@ -23,7 +23,7 @@ public class RequestsFilter extends HttpFilter implements Filter {
 		HttpSession session = httpRequest.getSession(false);
 
 		if (session != null && session.getAttribute("email") != null) {
-			request.getRequestDispatcher("/views/requests.jsp").forward(request, response);
+			chain.doFilter(httpRequest, httpResponse); 
 		} else {
 			httpResponse.sendRedirect(httpRequest.getContextPath() + "/admin/login");
 		}
