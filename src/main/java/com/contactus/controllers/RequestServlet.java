@@ -9,14 +9,15 @@ import java.io.IOException;
 import java.util.List;
 
 import com.contactus.dao.DatabaseDAO;
+import com.contactus.models.ContactRequest;
 
 @WebServlet("/admin/contactus/requests")
 public class RequestServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 			throws ServletException, IOException {
-		List<String[]> activeRequests = DatabaseDAO.fetchActiveRows();
-		List<String[]> archivedRequests = DatabaseDAO.fetchArchivedRows();
+		List<ContactRequest> activeRequests = DatabaseDAO.fetchActiveRows();
+		List<ContactRequest> archivedRequests = DatabaseDAO.fetchArchivedRows();
 		
 		request.setAttribute("active", activeRequests);
 		request.setAttribute("archived", archivedRequests);

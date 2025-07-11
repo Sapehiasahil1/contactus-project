@@ -16,4 +16,5 @@ public class AdminLoginServlet extends HttpServlet {
 		RequestDispatcher requestDispatcher = request.getRequestDispatcher("/views/admin_login.jsp");
 		requestDispatcher.forward(request, response);
 	}
+	
 }

@@ -9,6 +9,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.contactus.models.ContactRequest;
+
 public class DatabaseDAO {
 	private static final String URL = "jdbc:postgresql://localhost:5432/contact_us_db";
 	private static final String USERNAME = "postgres";
@@ -66,8 +68,8 @@ public class DatabaseDAO {
 		return rowsUpdated;
 	}
 	
-	public static List<String[]> fetchActiveRows() {
-		List<String[]> contacts = new ArrayList<>();
+	public static List<ContactRequest> fetchActiveRows() {
+		List<ContactRequest> contacts = new ArrayList<>();
 		String query = "SELECT * FROM Contact WHERE is_archived = false";
 
 		try (Connection databaseConnection = getConnection();
@@ -75,12 +77,13 @@ public class DatabaseDAO {
 			 ResultSet resultSet = statement.executeQuery(query)) {
 
 			while (resultSet.next()) {
-				String id = resultSet.getString("id");
+				int id = Integer.parseInt(resultSet.getString("id"));
 				String name = resultSet.getString("fullname");
 				String email = resultSet.getString("email");
 				String message = resultSet.getString("messages");
 
-				contacts.add(new String[] { id, name, email, message });
+				ContactRequest requestObject = new ContactRequest(id, name, email, message);
+				contacts.add(requestObject);
 			}
 		} catch (SQLException exception) {
 			exception.printStackTrace();
@@ -89,8 +92,9 @@ public class DatabaseDAO {
 		return contacts;
 	}
 
-	public static List<String[]> fetchArchivedRows() {
-		List<String[]> archivedContacts = new ArrayList<>();
+	public static List<ContactRequest> fetchArchivedRows() {
+		
+		List<ContactRequest> archivedContacts = new ArrayList<>();
 		String query = "SELECT * FROM Contact WHERE is_archived = true";
 
 		try (Connection databaseConnection = getConnection();
@@ -98,12 +102,14 @@ public class DatabaseDAO {
 			 ResultSet resultSet = statement.executeQuery(query)) {
 
 			while (resultSet.next()) {
-				String id = resultSet.getString("id");
+				int id = Integer.parseInt(resultSet.getString("id"));
 				String name = resultSet.getString("fullname");
 				String email = resultSet.getString("email");
 				String message = resultSet.getString("messages");
 
-				archivedContacts.add(new String[] { id, name, email, message });
+				ContactRequest requestObject = new ContactRequest(id, name, email, message);
+				
+				archivedContacts.add(requestObject);
 			}
 		} catch (SQLException exception) {
 			exception.printStackTrace();

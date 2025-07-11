@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter("/admin/contactus/requests")
+@WebFilter({"/admin/contactus/requests", "/views/requests.jsp"})
 public class RequestsFilter extends HttpFilter implements Filter {
 
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)

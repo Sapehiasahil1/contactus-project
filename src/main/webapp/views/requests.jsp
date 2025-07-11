@@ -1,11 +1,8 @@
-<%@page import="com.contactus.dao.DatabaseDAO"%>
-<%@page import="java.sql.*"%>
-<%@page import="java.util.*" %>
+<%@ page import="com.contactus.models.ContactRequest" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <%
 response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-response.setHeader("Pragma", "no-cache");
-response.setDateHeader("Expires", 0);
 %>
 
 <!DOCTYPE html>
@@ -67,15 +64,12 @@ input[type="submit"]:hover {
 <body>
 
 	<div class="logout-container">
-		<form action="${pageContext.request.contextPath}/LogoutServlet"
-			method="post">
+		<form action="${pageContext.request.contextPath}/LogoutServlet" method="post">
 			<input type="submit" value="Logout">
 		</form>
 	</div>
 
 	<h2>Active Requests</h2>
-
-
 
 	<table>
 		<tr>
@@ -85,29 +79,23 @@ input[type="submit"]:hover {
 			<th>Message</th>
 			<th>Action</th>
 		</tr>
-		<%
-		List<String[]> activeRequests = (List<String[]>) request.getAttribute("active");
-		if(activeRequests != null) {
-			for (String[] active : activeRequests) {
-		%>
-		<tr>
-			<td><%=active[0]%></td>
-			<td><%=active[1]%></td>
-			<td><%=active[2]%></td>
-			<td><%=active[3]%></td>
-			<td>
-				<form action="<%=request.getContextPath()%>/ToggleArchiveServlet"
-					method="post">
-					<input type="hidden" name="id" value="<%=active[0]%>" /> <input
-						type="hidden" name="currentStatus" value="false" /> <input
-						type="submit" value="Archive" />
-				</form>
-			</td>
-		</tr>
-		<%
-			}
-		}
-		%>
+		<c:if test="${not empty active}">
+		<c:forEach var="active" items="${active}">
+			<tr>
+				<td>${active.id}</td>
+				<td>${active.name}</td>
+				<td>${active.email}</td>
+				<td>${active.message}</td>
+				<td>
+					<form action="${pageContext.request.contextPath}/ToggleArchiveServlet" method="post">
+						<input type="hidden" name="id" value="${active.id}" />
+						<input type="hidden" name="currentStatus" value="false" />
+						<input type="submit" value="Archive" />
+					</form>
+				</td>
+			</tr>
+		</c:forEach>
+		</c:if>
 	</table>
 
 	<h2>Archived Requests</h2>
@@ -120,29 +108,23 @@ input[type="submit"]:hover {
 			<th>Message</th>
 			<th>Action</th>
 		</tr>
-		<%
-		List<String[]> archivedRequests = (List<String[]>) request.getAttribute("archived");
-		if(archivedRequests!= null) {
-			for (String[] archive : archivedRequests) {
-		%>
-		<tr>
-			<td><%=archive[0]%></td>
-			<td><%=archive[1]%></td>
-			<td><%=archive[2]%></td>
-			<td><%=archive[3]%></td>
-			<td>
-				<form action="<%=request.getContextPath()%>/ToggleArchiveServlet"
-					method="post">
-					<input type="hidden" name="id" value="<%=archive[0]%>" /> <input
-						type="hidden" name="currentStatus" value="true" /> <input
-						type="submit" value="Unarchive" />
-				</form>
-			</td>
-		</tr>
-		<%
-			}
-		}
-		%>
+		<c:if test="${not empty archived}">
+		<c:forEach var="archive" items="${archived}">
+			<tr>
+				<td>${archive.id}</td>
+				<td>${archive.name}</td>
+				<td>${archive.email}</td>
+				<td>${archive.message}</td>
+				<td>
+					<form action="${pageContext.request.contextPath}/ToggleArchiveServlet" method="post">
+						<input type="hidden" name="id" value="${archive.id}" />
+						<input type="hidden" name="currentStatus" value="true" />
+						<input type="submit" value="Unarchive" />
+					</form>
+				</td>
+			</tr>
+		</c:forEach>
+		</c:if>
 	</table>
 
 </body>
